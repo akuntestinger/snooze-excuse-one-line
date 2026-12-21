@@ -7,9 +7,15 @@ ENTRY = (
 )
 
 
+def validate(entry):
+    assert 1 <= len(entry) <= 200, "entry must fit the 200-character limit"
+    assert "\n" not in entry, "entry must stay on one line"
+    assert entry.endswith("."), "entry must be one complete sentence"
+    assert entry.count(".") == 1, "entry must contain exactly one sentence"
+
+
 def main():
-    assert 1 <= len(ENTRY) <= 200, "entry must fit the 200-character limit"
-    assert "\n" not in ENTRY, "entry must stay on one line"
+    validate(ENTRY)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, "entry.txt")
